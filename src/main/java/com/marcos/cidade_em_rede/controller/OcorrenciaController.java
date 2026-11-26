@@ -65,6 +65,49 @@ public class OcorrenciaController {
         return ResponseEntity.ok(ocorrencias);
     }
 
+    @GetMapping("/categoria/{categoria}/paginadas")
+    public ResponseEntity<Page<OcorrenciaResponseDTO>> listarPorCategoriaPaginada(
+            @PathVariable CategoriaOcorrencia categoria,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "dataCriacao,desc") String[] sort) {
+        Sort.Direction direcao = Sort.Direction.fromString(sort[1]);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direcao, sort[0]));
+
+        Page<OcorrenciaResponseDTO> ocorrencias = ocorrenciaService.listarPorCategoriaPaginada(categoria, pageable).map(OcorrenciaResponseDTO::new);
+        return ResponseEntity.ok(ocorrencias);
+    }
+
+    @GetMapping("/status/{status}/paginadas")
+    public ResponseEntity<Page<OcorrenciaResponseDTO>> listarPorStatusPaginado(
+            @PathVariable StatusOcorrencia status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "dataCriacao,desc") String[] sort) {
+        Sort.Direction direcao = Sort.Direction.fromString(sort[1]);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direcao, sort[0]));
+
+        Page<OcorrenciaResponseDTO> ocorrencias = ocorrenciaService.listarPorStatusPaginado(status, pageable).map(OcorrenciaResponseDTO::new);
+        return ResponseEntity.ok(ocorrencias);
+    }
+
+    @GetMapping("/filtros/paginadas")
+    public ResponseEntity<Page<OcorrenciaResponseDTO>> filtrarPaginadas(
+            @RequestParam CategoriaOcorrencia categoria,
+            @RequestParam StatusOcorrencia status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "dataCriacao,desc") String[] sort) {
+        Sort.Direction direcao = Sort.Direction.fromString(sort[1]);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direcao, sort[0]));
+
+        Page<OcorrenciaResponseDTO> ocorrencias = ocorrenciaService.listarPorCategoriaEStatusPaginadas(categoria, status, pageable).map(OcorrenciaResponseDTO::new);
+        return ResponseEntity.ok(ocorrencias);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<OcorrenciaResponseDTO> buscarPorId(@PathVariable Long id) {
         return ocorrenciaService.buscarPorId(id)

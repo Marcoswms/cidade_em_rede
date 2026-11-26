@@ -72,7 +72,7 @@ public class OcorrenciaService {
         return ocorrenciaRepository.findAll(pageable);
     }
 
-    public Page<Ocorrencia> listarPorcategoriaPaginada(CategoriaOcorrencia categoria, Pageable pageable) {
+    public Page<Ocorrencia> listarPorCategoriaPaginada(CategoriaOcorrencia categoria, Pageable pageable) {
         return ocorrenciaRepository.findByCategoria(categoria, pageable);
     }
 
