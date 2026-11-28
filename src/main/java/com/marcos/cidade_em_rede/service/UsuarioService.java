@@ -1,3 +1,4 @@
+
 package com.marcos.cidade_em_rede.service;
 
 import com.marcos.cidade_em_rede.dto.UsuarioCadastroDTO;
@@ -5,8 +6,11 @@ import com.marcos.cidade_em_rede.entity.Usuario;
 import com.marcos.cidade_em_rede.enums.PerfilUsuario;
 import com.marcos.cidade_em_rede.exception.EmailJaCadastradoException;
 import com.marcos.cidade_em_rede.repository.UsuarioRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Locale;
 
 @Service
 public class UsuarioService {
@@ -27,7 +31,9 @@ public class UsuarioService {
     }
 
     public Usuario cadastrar(UsuarioCadastroDTO dto) {
-        String email = dto.getEmail().trim().toLowerCase();
+        String email = dto.getEmail()
+                .trim()
+                .toLowerCase(Locale.ROOT);
 
         if (emailExiste(email)) {
             throw new EmailJaCadastradoException("Este e-mail já está cadastrado.");
