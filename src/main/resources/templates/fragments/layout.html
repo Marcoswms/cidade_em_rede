@@ -61,7 +61,9 @@
 
             </span>
 
-            <a th:href="@{/logout}" class="sair">Sair</a>
+            <form th:action="@{/logout}" method="post" class="form-logout">
+                <button type="submit" class="sair">Sair</button>
+            </form>
 
         </nav>
 

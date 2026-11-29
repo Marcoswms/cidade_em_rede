@@ -168,9 +168,14 @@ public class OcorrenciaService {
                 });
     }
 
+    @Transactional
     public boolean deletarPorId(Long id) {
 
         if (!ocorrenciaRepository.existsById(id)) {
+            return false;
+        }
+
+        if (historicoStatusRepository.existsByOcorrenciaId(id)) {
             return false;
         }
 

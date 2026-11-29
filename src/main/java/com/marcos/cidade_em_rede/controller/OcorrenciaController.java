@@ -181,11 +181,17 @@ public class OcorrenciaController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
+
         boolean deletado = ocorrenciaService.deletarPorId(id);
 
-        if (!deletado) {
-            return ResponseEntity.notFound().build();
+        if (deletado) {
+            return ResponseEntity.noContent().build();
         }
-        return ResponseEntity.noContent().build();
+
+        if (ocorrenciaService.buscarPorId(id).isPresent()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        return ResponseEntity.notFound().build();
     }
 }
