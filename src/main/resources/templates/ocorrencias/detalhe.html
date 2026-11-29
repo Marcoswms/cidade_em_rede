@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ocorrência')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: menu}"></header>
+
+<main class="container">
+
+    <a th:href="@{/web/ocorrencias}" class="voltar">
+        &larr; Voltar para a lista
+    </a>
+
+    <div class="titulo-linha" style="margin-top:14px">
+        <div>
+            <h1 th:text="'Protocolo ' + ${ocorrencia.protocolo}">
+                Protocolo
+            </h1>
+
+            <p class="subtitulo" style="margin:0"
+               th:text="${ocorrencia.categoria} + ' · registrada em ' + ${#temporals.format(ocorrencia.dataCriacao, 'dd/MM/yyyy')}">
+                Categoria
+            </p>
+        </div>
+
+        <span th:class="'status status-' + ${ocorrencia.status.name()}"
+              th:text="${ocorrencia.status}">
+            Recebido
+        </span>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="grade">
+
+        <!-- COLUNA PRINCIPAL -->
+        <div>
+
+            <div class="caixa">
+                <h2>Detalhes</h2>
+
+                <table class="dados">
+                    <tr>
+                        <th>Descrição</th>
+                        <td th:text="${ocorrencia.descricao}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Categoria</th>
+                        <td th:text="${ocorrencia.categoria}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td th:text="${ocorrencia.status}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Protocolo</th>
+                        <td th:text="${ocorrencia.protocolo}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Data de criação</th>
+                        <td th:text="${#temporals.format(ocorrencia.dataCriacao, 'dd/MM/yyyy HH:mm')}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Latitude</th>
+                        <td th:text="${ocorrencia.latitude}"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Longitude</th>
+                        <td th:text="${ocorrencia.longitude}"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ATUALIZAÇÃO DE STATUS: SOMENTE FUNCIONÁRIOS -->
+            <div class="caixa"
+                 th:if="${podeAtualizarStatus and ocorrencia.status.name() != 'ENCERRADO'}">
+
+                <h2>Atualizar status</h2>
+
+                <form th:action="@{/web/ocorrencias/{id}/status(id=${ocorrencia.id})}"
+                      method="post">
+
+                    <label for="novoStatus">Novo status</label>
+
+                    <select id="novoStatus"
+                            name="novoStatus"
+                            required>
+
+                        <option th:each="statusOpcao : ${statusDisponiveis}"
+                                th:value="${statusOpcao}"
+                                th:text="${statusOpcao}"
+                                th:selected="${statusOpcao == ocorrencia.status}">
+                        </option>
+
+                    </select>
+
+                    <button type="submit" class="botao botao-atualizar-status">
+                        Atualizar status
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- OCORRÊNCIA ENCERRADA -->
+            <div class="caixa"
+                 th:if="${podeAtualizarStatus and ocorrencia.status.name() == 'ENCERRADO'}">
+
+                <h2>Atualização de status</h2>
+
+                <p>
+                    Esta ocorrência está encerrada e não permite novas
+                    alterações de status.
+                </p>
+
+            </div>
+
+            <!-- HISTÓRICO DE STATUS -->
+            <div class="caixa">
+
+                <h2>Histórico de status</h2>
+
+                <ul class="historico">
+
+                    <li th:each="h : ${historico}">
+
+                        <span class="quando"
+                              th:text="${#temporals.format(h.dataAlteracao, 'dd/MM/yyyy HH:mm')}">
+                        </span>
+
+                        <strong th:text="${h.status}">
+                            Status
+                        </strong>
+
+                    </li>
+
+                </ul>
+
+                <p th:if="${#lists.isEmpty(historico)}">
+                    Nenhuma alteração de status registrada.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- COLUNA LATERAL -->
+        <div>
+
+            <div class="caixa">
+
+                <h2>Localização</h2>
+
+                <iframe class="mapa"
+                        loading="lazy"
+                        title="Mapa da ocorrência"
+                        th:if="${ocorrencia.latitude != null and ocorrencia.longitude != null}"
+                        th:src="'https://www.openstreetmap.org/export/embed.html?bbox=' +
+                        (${ocorrencia.longitude - 0.004}) + ',' +
+                        (${ocorrencia.latitude - 0.003}) + ',' +
+                        (${ocorrencia.longitude + 0.004}) + ',' +
+                        (${ocorrencia.latitude + 0.003}) +
+                        '&layer=mapnik&marker=' +
+                        ${ocorrencia.latitude} + ',' +
+                        ${ocorrencia.longitude}">
+                </iframe>
+
+                <span class="dica"
+                      th:if="${ocorrencia.latitude != null and ocorrencia.longitude != null}"
+                      th:text="${ocorrencia.latitude} + ', ' + ${ocorrencia.longitude}">
+                </span>
+
+                <p th:if="${ocorrencia.latitude == null or ocorrencia.longitude == null}">
+                    Localização não informada.
+                </p>
+
+                <a th:if="${ocorrencia.latitude != null and ocorrencia.longitude != null}"
+                   th:href="'https://www.google.com/maps?q=' + ${ocorrencia.latitude} + ',' + ${ocorrencia.longitude}"
+                   target="_blank">
+                    Abrir no Google Maps
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+
+</body>
+</html>

@@ -27,23 +27,42 @@ public class SecurityConfig {
 
         http
                 .csrf(csrf -> csrf.disable())
-
                 .formLogin(form -> form.disable())
-
                 .httpBasic(basic -> basic.disable())
-
+                .logout(logout -> logout.disable())
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint((request, response, authException) ->
+                                response.sendRedirect("/login")
+                        )
+                )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )
-
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/").permitAll()
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/cadastro",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/favicon.ico"
+                        ).permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
                         .requestMatchers(HttpMethod.POST, "/usuarios/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/cadastro").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/cadastro").permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/ocorrencias/**").permitAll()
+                        .requestMatchers("/painel").hasRole("FUNCIONARIO")
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/web/ocorrencias/*/status"
+                        ).hasRole("FUNCIONARIO")
+
+                        .requestMatchers("/web/ocorrencias/**").authenticated()
 
                         .requestMatchers(HttpMethod.POST, "/ocorrencias").permitAll()
 

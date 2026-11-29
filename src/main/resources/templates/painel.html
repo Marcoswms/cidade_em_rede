@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Painel')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: menu}"></header>
+
+<main class="container">
+
+    <section class="caixa">
+
+        <h1>
+            Bem-vindo ao Cidade em Rede!
+        </h1>
+
+        <p>
+            Aqui você poderá registrar problemas urbanos,
+            acompanhar suas ocorrências e consultar os
+            respectivos protocolos.
+        </p>
+
+    </section>
+
+    <section class="caixa">
+
+        <h2>O que deseja fazer?</h2>
+
+        <p>
+            Em breve você poderá acessar todas as funcionalidades
+            diretamente por este painel.
+        </p>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+
+</body>
+</html>
