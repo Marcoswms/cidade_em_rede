@@ -2,9 +2,9 @@
 
 **Sua cidade melhor, começa com a sua participação.**
 
-O Cidade em Rede é uma plataforma web desenvolvida para aproximar cidadãos e administração pública por meio do registro, acompanhamento e gerenciamento de ocorrências urbanas.
+O Cidade em Rede é uma plataforma web desenvolvida para aproximar cidadãos e administração pública por meio do registro, acompanhamento e gestão de ocorrências urbanas.
 
-A aplicação permite que cidadãos registrem problemas encontrados em seus bairros, informando a categoria, descrição e localização geográfica. Funcionários podem acompanhar as solicitações e atualizar seus respectivos status, mantendo um histórico das alterações.
+A aplicação permite que cidadãos registrem problemas encontrados nos seus bairros, informando a categoria, descrição e localização geográfica. Funcionários podem acompanhar as solicitações e atualizar seus respectivos status, mantendo um histórico das alterações.
 
 ## Objetivo do projeto
 
@@ -36,6 +36,13 @@ Desenvolver uma solução digital que facilite a comunicação entre a populaç�
 - Proteção CSRF nas páginas web.
 - Validação dos dados recebidos.
 - Proteção contra exclusão física de ocorrências que possuem histórico.
+
+## Modelagem do Sistema
+
+### Diagrama de Casos de Uso
+O diagrama abaixo ilustra as interações entre os atores (**Cidadão** e **Funcionário**) e as principais funcionalidades da plataforma:
+
+![Diagrama de Casos de Uso](docs/uml/diagrama-caso-de-uso.svg)
 
 ## Tecnologias utilizadas
 
@@ -152,10 +159,15 @@ No IntelliJ IDEA, ela pode ser configurada em:
 
 Pelo terminal, utilize:
 
+(Linux/Mac)
 ```bash
-mvn spring-boot:run
+mvn spring-boot:run 
 ```
+(Windows)
 
+```bash
+mvnw.cmd spring-boot:run
+```
 Ou execute a classe principal `CidadeEmRedeApplication` pela IDE.
 
 A aplicação estará disponível em:
@@ -215,11 +227,11 @@ Durante o desenvolvimento, foram utilizados testes manuais no Postman para valid
 
 Projeto desenvolvido de forma colaborativa, com integração entre backend e frontend.
 
- - Marcos Willian M.da Silveira - Modelagem UML / Backend e integração (Backend+Front).
+ - Marcos Willian M.da Silveira - Modelagem UML / Backend e Integração (Backend + Frontend).
  - Jhulio Amancio Fernandes da Silva - Frontend.
-- Camila Eduarda Jacinto - Slides, documentação, ideia central do projeto e material para apresentação.
+ - Camila Eduarda Jacinto - Slides, documentação, ideia central do projeto e material para apresentação.
  - Gean Rodrigues da Cruz Melo - Documentação auxiliar.
- - David de Souza Viana - Ideia central do projeto e apresentação.
+ - David de Souza Viana - Apresentação do projeto.
 
 ## Considerações finais
 
